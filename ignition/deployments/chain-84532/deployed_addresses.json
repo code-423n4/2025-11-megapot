@@ -1,0 +1,10 @@
+{
+  "JackpotSystem#Jackpot": "0xDF61A9c7d6B35AA2C9eB4F919d46068E24bFAa3C",
+  "JackpotSystem#FisherYatesRejection": "0xF849b7C12a4aa45e793B5caf4A93748B0101B8b3",
+  "JackpotSystem#USDCMock": "0xD1Af44EfaD81A74E1D113b354701D4D81A3847ad",
+  "JackpotSystem#GuaranteedMinimumPayoutCalculator": "0xF5bD557a0079843f01ED3C34EaE26A23E72325B8",
+  "JackpotSystem#JackpotLPManager": "0xdb22926FF651C2982D7570A6731c304aB8fcc7b5",
+  "JackpotSystem#JackpotTicketNFT": "0x20BbdC267E3Bd7DfD852569AcE4053595c80DEfb",
+  "JackpotSystem#ScaledEntropyProvider": "0x79abA78e34F6B2ce138dBF88ef20C1571f47B1fC",
+  "JackpotSystem#JackpotBridgeManager": "0x7ca79e75E0Bb762D6576A790a5dff09C95B37C09"
+}

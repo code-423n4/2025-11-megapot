@@ -1,0 +1,58 @@
+{
+  "JackpotSystem": {
+    "networkName": "base",
+    "chainId": "8453",
+    
+    "entropyAddress": "0x8250f4aF4B972684F7b336503E2D6dFeDeB1487a",
+    "entropyProviderAddress": "0x52DeaA1c84233F7bb8C8A45baeDE41091c616506",
+    "drawingDurationInSeconds": "86400",
+    "normalBallMax": "30",
+    "bonusballMin": "5",
+    "lpEdgeTarget": "300000000000000000",
+    "reserveRatio": "200000000000000000",
+    "referralFee": "65000000000000000",
+    "referralWinShare": "50000000000000000",
+    "protocolFee": "10000000000000000",
+    "protocolFeeThreshold": "1000000",
+    "ticketPrice": "5000000",
+    "maxReferrers": "5",
+    "entropyBaseGasLimit": "4500000",
+    "minimumPayout": "1000000",
+    "premiumTierMinAllocation": "200000000000000000",
+    "premiumTierWeights": [
+      "0",
+      "170000000000000000",
+      "0",
+      "130000000000000000",
+      "120000000000000000",
+      "50000000000000000",
+      "50000000000000000",
+      "20000000000000000",
+      "20000000000000000",
+      "10000000000000000",
+      "40000000000000000",
+      "390000000000000000"
+    ],
+    "minPayoutTiers": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "bridgeName": "MegapotBridge",
+    "bridgeVersion": "1.0.0",
+    "multiSigAddress": "0x0000000000000000000000000000000000000000",
+    
+    "usdcInitialSupply": "",
+    "usdcName": "",
+    "usdcSymbol": ""
+  }
+}
