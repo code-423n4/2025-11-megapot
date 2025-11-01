@@ -30,22 +30,28 @@ V12 findings will be posted in this section within the first two days of the com
 
 _Anything included in this section is considered a publicly known issue and is therefore ineligible for awards._
 
-- Rounding/truncation: accumulator and payout math truncates in favor of solvency; small “dust” is expected.
-- Emergency refunds don’t claw back past referral fees: policy decision; refunded users with referrals receive ticketPrice minus referral portion
-- Emergency mode is not intended to be recoverable - it is meant to be enabled in the case where the Jackpot gets stuck and can no longer progress
-- If no referral scheme is passed for a ticket then referral fees accrue to the LP pool
+### Arithmetic Rounding
 
-✅ SCOUTS: Please format the response above 👆 so its not a wall of text and its readable.
+Accumulator and payout math truncates in favor of solvency; small “dust” is expected and acceptable.
+
+### Emergency
+
+Emergency refunds don’t claw back past referral fees; this is a policy decision. Refunded users with referrals receive ticketPrice minus referral portion.
+
+The emergency mode is not intended to be recoverable - it is meant to be enabled in the case where the Jackpot gets stuck and can no longer progress.
+
+### Referral Fallback
+
+If no referral scheme is passed for a ticket then referral fees accrue to the LP pool.
 
 # Overview
 
-[ ⭐️ SPONSORS: add info here ]
+MegaPot V2 is a decentralized jackpot protocol where users purchase NFT-based jackpot tickets and liquidity providers fund prize pools. The system uses Pyth Network entropy for provably fair drawings, automatically distributes winnings based on number matches, and includes cross-chain bridge functionality.
 
 ## Links
 
-- **Previous audits:**  Zellic report pending
-  - ✅ SCOUTS: If there are multiple report links, please format them in a list.
-- **Documentation:** https://github.com/coordinationlabs/megapot-v2-contracts
+- **Previous audits:** [Zellic Audit Report TBA]()
+- **Documentation:** https://github.com/code-423n4/2025-11-megapot/blob/main/DOCUMENTATION.md
 - **Website:** https://megapot.io/
 - **X/Twitter:** https://x.com/megapot
 
@@ -53,21 +59,40 @@ _Anything included in this section is considered a publicly known issue and is t
 
 # Scope
 
-[ ✅ SCOUTS: add scoping and technical details here ]
-
 ### Files in scope
-- ✅ This should be completed using the `metrics.md` file
-- ✅ Last row of the table should be Total: SLOC
-- ✅ SCOUTS: Have the sponsor review and and confirm in text the details in the section titled "Scoping Q amp; A"
 
-*For sponsors that don't use the scoping tool: list all files in scope in the table below (along with hyperlinks) -- and feel free to add notes to emphasize areas of focus.*
+> Note: The nSLoC counts in the following table have been automatically generated and may differ depending on the definition of what a "significant" line of code represents. As such, they should be considered indicative rather than absolute representations of the lines involved in each contract.
 
-| Contract | SLOC | Purpose | Libraries used |  
-| ----------- | ----------- | ----------- | ----------- |
-| [contracts/folder/sample.sol](https://github.com/code-423n4/repo-name/blob/contracts/folder/sample.sol) | 123 | This contract does XYZ | [`@openzeppelin/*`](https://openzeppelin.com/contracts/) |
+| File   | nSLOC |
+| ------ | --------------- |
+| [contracts/lib/Combinations.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/lib/Combinations.sol)  | 46 |
+| [contracts/lib/FisherYatesWithRejection.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/lib/FisherYatesWithRejection.sol) |  31 |
+| [contracts/lib/JackpotErrors.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/lib/JackpotErrors.sol) | 56 |
+| [contracts/lib/TicketComboTracker.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/lib/TicketComboTracker.sol) | 122 |
+| [contracts/lib/UintCasts.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/lib/UintCasts.sol) | 17 | 
+| [contracts/GuaranteedMinimumPayoutCalculator.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/GuaranteedMinimumPayoutCalculator.sol) | 138 | 
+| [contracts/Jackpot.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/Jackpot.sol) | 715 | 
+| [contracts/JackpotBridgeManager.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/JackpotBridgeManager.sol) | 138 |
+| [contracts/JackpotLPManager.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/JackpotLPManager.sol) | 188 | 
+| [contracts/JackpotTicketNFT.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/JackpotTicketNFT.sol) | 92 |
+| [contracts/ScaledEntropyProvider.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/ScaledEntropyProvider.sol) | 125 | 
+| [contracts/interfaces/IJackpot.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/interfaces/IJackpot.sol) |  7 | 
+| [contracts/interfaces/IJackpotLPManager.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/interfaces/IJackpotLPManager.sol) |  8 |
+| [contracts/interfaces/IJackpotTicketNFT.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/interfaces/IJackpotTicketNFT.sol) |  14 |
+| [contracts/interfaces/IPayoutCalculator.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/interfaces/IPayoutCalculator.sol) |  3 | 
+| [contracts/interfaces/IScaledEntropyProvider.sol](https://github.com/code-423n4/2025-11-megapot/blob/main/contracts/interfaces/IScaledEntropyProvider.sol) |  9 | 
+| **Totals** |  **1709** |
+
+*For a machine-readable version, see [scope.txt](https://github.com/code-423n4/2025-11-megapot/blob/main/scope.txt)*
 
 ### Files out of scope
-✅ SCOUTS: List files/directories out of scope
+
+| File         |
+| ------------ |
+| [contracts/mocks/\*\*.\*\*](https://github.com/code-423n4/2025-11-megapot/tree/main/contracts/mocks) |
+| Totals: 11 |
+
+*For a machine-readable version, see [out_of_scope.txt](https://github.com/code-423n4/2025-11-megapot/blob/main/out_of_scope.txt)*
 
 # Additional context
 
@@ -85,11 +110,9 @@ _Anything included in this section is considered a publicly known issue and is t
 11) Is all the bitpacking logic sound? Are there any potential boundary errors that could arise either between the lower bits where the normals are or the higher bits where powerball must be less than 255 - normalBall Max?
 12) Can admin changes (e.g., ticketPrice, normalBallMax, fees) made mid-drawing create inconsistent states or violate expectations for players/LPs? Can global state changes affect the outcome of prior drawings (ie using a global param in calculations concerning a prior drawing)?
 
-✅ SCOUTS: Please format the response above 👆 so its not a wall of text and its readable.
-
 ## Main invariants
 
-Payouts & Solvency
+### Payouts & Solvency
 
   - Total user payouts per drawing ≤ prizePool (never over-
   allocates).
@@ -102,7 +125,7 @@ Payouts & Solvency
   - Duplicate winners are proportionally reduce the premium payouts within a tier
   - Sum of all LP deposits (active and inactive), claimed winnings, and current drawing ticket    purchases must be less than total USDC balance of the contract (we expect some rounding that leaves dust unaccounted for)
 
-  Tickets & Tiering
+### Tickets & Tiering
 
   - Normals are length 5, unique, in [1..normalBallMax]; bonusball
   in [1..bonusMax].
@@ -113,7 +136,7 @@ Payouts & Solvency
   - Tickets are single-claim: burn before payout; no double-claim
   possible.
 
-  LP & Accumulator
+### LP & Accumulator
 
   - Accumulator strictly > 0 for all settled drawings.
   - Share/USDC conversions use the correct historical accumulator
@@ -124,7 +147,7 @@ Payouts & Solvency
   - Pending deposits are valued in USDC (this round); pending
   withdrawals are shares (finalized at settlement).
 
-  Referrals & Fees
+### Referrals & Fees
 
   - Referral splits sum exactly to PRECISE_UNIT; zero addresses and
   zero splits rejected.
@@ -133,7 +156,7 @@ Payouts & Solvency
   - Protocol fee applies only when (lpEarnings − userWinnings) >
   threshold; fee = (excess − threshold) * rate.
 
-  Entropy & Draw Lifecycle
+### Entropy & Draw Lifecycle
 
   - runJackpot only after drawingTime and when unlocked; locks
   drawing before request.
@@ -142,7 +165,7 @@ Payouts & Solvency
   - Entropy fee uses base + variable gas per powerball;
   getEntropyCallbackFee matches fee input to runJackpot.
 
-  Access Control & Safety
+### Access Control & Safety
 
   - Critical paths are nonReentrant; token transfers use SafeERC20.
   - Emergency mode gates refunds and emergency LP withdrawals;
@@ -150,102 +173,69 @@ Payouts & Solvency
   - Admin parameter changes apply to future drawings (not mid-
   drawing retroactive changes).
 
-✅ SCOUTS: Please format the response above 👆 so its not a wall of text and its readable.
-
 ## All trusted roles in the protocol
-
-Owner - can update various jackpot settings
-
-✅ SCOUTS: Please format the response above 👆 using the template below👇
 
 | Role                                | Description                       |
 | --------------------------------------- | ---------------------------- |
-| Owner                          | Has superpowers                |
-| Administrator                             | Can change fees                       |
+| Owner                          | Can update various jackpot settings                |
 
-✅ SCOUTS: Please format the response above 👆 so its not a wall of text and its readable.
+# Running Tests
 
-## Running tests
+## Prerequisites
 
-# Prerequisites
+The codebase relies on several `npm` dependencies as well as the `yarn` package manager to execute compilations through `hardhat`. All instructions have been tested under the following configuration:
 
-- Node.js 20+
-- Yarn package manager
-- Git
+- Node.js: `20.9.0`
+- Yarn: `1.22.22`
 
-git clone <repo_url>
-cd megapot-v2-contracts
+## Dependencies
+
+All dependencies of the project can be installed through `yarn`:
+
+```bash
 yarn install
+```
+
+Afterward, the example `.env.example` environment should be copied and have an actual `PRIVATE_KEY` entry added:
+
+```bash 
 cp .env.example .env
+# .env should be edited to have an actual PRIVATE_KEY entry
+```
+
+## Compilation
+
+The codebase can be compiled by issuing the `build` command to `yarn`:
+
+```bash
+yarn build
+```
+
+## Tests
+
+Tests can be executed through the `test:clean` command as follows:
+
+```bash!
 yarn test:clean
-
-✅ SCOUTS: Please format the response above 👆 using the template below👇
-
-```bash
-git clone https://github.com/code-423n4/2023-08-arbitrum
-git submodule update --init --recursive
-cd governance
-foundryup
-make install
-make build
-make sc-election-test
-```
-To run code coverage
-```bash
-make coverage
 ```
 
-✅ SCOUTS: Add a screenshot of your terminal showing the test coverage
+## PoC
+
+A dedicated `C4PoC.spec.ts` test file exists in the `test/poc` subfolder of the codebase with a single test suite that can be executed with the following command:
+
+```
+yarn test:poc
+```
+
+**For any submission to be accepted as valid by wardens who must provide a PoC, the test must execute successfully and must not mock any contract-initiated calls.** 
+
+The imports and setups performed in the script can be freely adjusted as needed.
 
 ## Miscellaneous
+
 Employees of Megapot and Coordination Labs and employees' family members are ineligible to participate in this audit.
 
 Code4rena's rules cannot be overridden by the contents of this README. In case of doubt, please check with C4 staff.
 
 
-# Scope
-
-*See [scope.txt](https://github.com/code-423n4/2025-11-megapot/blob/main/scope.txt)*
-
-### Files in scope
-
-
-| File   | Logic Contracts | Interfaces | nSLOC | Purpose | Libraries used |
-| ------ | --------------- | ---------- | ----- | -----   | ------------ |
-| /contracts/lib/Combinations.sol | 1| **** | 46 | |solady/src/utils/LibBit.sol|
-| /contracts/lib/FisherYatesWithRejection.sol | 1| **** | 31 | ||
-| /contracts/lib/JackpotErrors.sol | 1| **** | 56 | ||
-| /contracts/lib/TicketComboTracker.sol | 1| **** | 122 | |solady/src/utils/LibBit.sol|
-| /contracts/lib/UintCasts.sol | 1| **** | 17 | ||
-| /contracts/GuaranteedMinimumPayoutCalculator.sol | 1| **** | 138 | |@openzeppelin/contracts/access/Ownable.sol|
-| /contracts/Jackpot.sol | 1| **** | 715 | |@openzeppelin/contracts/token/ERC20/IERC20.sol<br>@openzeppelin/contracts/token/ERC721/IERC721.sol<br>solady/src/utils/LibBit.sol<br>@openzeppelin/contracts/utils/math/Math.sol<br>@openzeppelin/contracts/access/Ownable.sol<br>@openzeppelin/contracts/access/Ownable2Step.sol<br>@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol<br>@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol|
-| /contracts/JackpotBridgeManager.sol | 1| **** | 138 | |@openzeppelin/contracts/utils/cryptography/ECDSA.sol<br>@openzeppelin/contracts/utils/cryptography/EIP712.sol<br>@openzeppelin/contracts/token/ERC721/IERC721.sol<br>@openzeppelin/contracts/token/ERC20/IERC20.sol<br>@openzeppelin/contracts/access/Ownable.sol<br>@openzeppelin/contracts/access/Ownable2Step.sol<br>@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol<br>@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol|
-| /contracts/JackpotLPManager.sol | 1| **** | 188 | |@openzeppelin/contracts/token/ERC20/IERC20.sol<br>@openzeppelin/contracts/access/Ownable.sol|
-| /contracts/JackpotTicketNFT.sol | 1| **** | 92 | |solady/src/tokens/ERC721.sol|
-| /contracts/ScaledEntropyProvider.sol | 1| **** | 125 | |@openzeppelin/contracts/access/Ownable.sol<br>@pythnetwork/entropy-sdk-solidity/IEntropyConsumer.sol<br>@pythnetwork/entropy-sdk-solidity/IEntropyV2.sol|
-| /contracts/interfaces/IJackpot.sol | ****| 1 | 7 | ||
-| /contracts/interfaces/IJackpotLPManager.sol | ****| 1 | 8 | ||
-| /contracts/interfaces/IJackpotTicketNFT.sol | ****| 1 | 14 | ||
-| /contracts/interfaces/IPayoutCalculator.sol | ****| 1 | 3 | ||
-| /contracts/interfaces/IScaledEntropyProvider.sol | ****| 1 | 9 | ||
-| **Totals** | **11** | **5** | **1709** | | |
-
-### Files out of scope
-
-*See [out_of_scope.txt](https://github.com/code-423n4/2025-11-megapot/blob/main/out_of_scope.txt)*
-
-| File         |
-| ------------ |
-| ./contracts/mocks/ETHRejectingContract.sol |
-| ./contracts/mocks/EntropyCallbackMock.sol |
-| ./contracts/mocks/EntropyMock.sol |
-| ./contracts/mocks/FisherYatesWithRejectionTester.sol |
-| ./contracts/mocks/MockDepository.sol |
-| ./contracts/mocks/MockJackpot.sol |
-| ./contracts/mocks/ReentrantUSDCMock.sol |
-| ./contracts/mocks/ScaledEntropyProviderMock.sol |
-| ./contracts/mocks/TicketComboTrackerTester.sol |
-| ./contracts/mocks/USDCMock.sol |
-| ./contracts/mocks/UintCastsTester.sol |
-| Totals: 11 |
 
