@@ -50,7 +50,7 @@ MegaPot V2 is a decentralized jackpot protocol where users purchase NFT-based ja
 
 ## Links
 
-- **Previous audits:** [Zellic Audit Report TBA]()
+- **Previous audits:** [Zellic Audit Report](https://github.com/code-423n4/2025-11-megapot/blob/Megapot%20v2%20-%20Zellic%20Audit%20Report.pdf)
 - **Documentation:** https://github.com/code-423n4/2025-11-megapot/blob/main/DOCUMENTATION.md
 - **Website:** https://megapot.io/
 - **X/Twitter:** https://x.com/megapot
