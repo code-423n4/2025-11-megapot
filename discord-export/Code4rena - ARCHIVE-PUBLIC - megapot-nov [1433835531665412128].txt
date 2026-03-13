@@ -1,0 +1,183 @@
+==============================================================
+Guild: Code4rena
+Channel: ARCHIVE-PUBLIC / megapot-nov
+==============================================================
+
+[10/31/2025 15:12] itsmetechjay
+👋 Hello and welcome to the $30,000 in USDC **Megapot** audit channel!
+
+📆 Audit opens Monday, 03 November 2025 20:00 (20:00 UTC) and runs through Thursday, 13 November 2025 20:00 (20:00 UTC) (10 days).
+
+**❗A coded, runnable PoC is required for all High/Medium submissions to this audit.**
+- The audit repo includes a basic PoC template to run the test suite.
+- PoCs **must** use the test suite provided in the audit repo.
+- Your submission will be marked as `Insufficient` if the POC is not runnable and working with the provided test suite.
+- Exception: PoC is optional (though recommended) for wardens with signal ≥ 0.68
+
+We'll be posting relevant links, documentation, etc. here, so if you intend to participate in this audit, consider enabling notifications for this channel. 🐺 ⏰
+
+Join the audit: https://code4rena.com/audits/2025-11-megapot
+
+{Reactions}
+👍 (4) 
+
+[11/03/2025 20:03] itsmetechjay
+🔎 **Got audit-related questions? Here's your roadmap** 
+
+Find the information you need efficiently:
+
+1.  **Review project documentation** in the audit repo. [Join the audit](https://code4rena.com/audits/2025-11-megapot) for access.
+2.  Use **🤖 Docs Wolf,** C4's documentation bot assistant. Open a private thread, tag `@Docs Wolf`, and ask your question. The bot will make its best attempt to answer based on the codebase and documentation, and link you to relevant resources.
+3.  If you still need clarification after reviewing the docs, feel free to **ask the Megapot team** directly. From [the audit page](https://code4rena.com/audits/2025-11-megapot), join the audit and select the `Q & A` tab.
+
+To ensure sponsors can focus their time on questions that truly need their expertise, please: 
+
+- Reference what you've already checked in the docs
+- Be specific about what you need clarified
+- Use thread replies to keep discussions organized
+
+Good hunting!
+
+{Reactions}
+👍 (10) 
+
+[11/04/2025 15:36] itsmetechjay
+GM Wardens - the audit repo now includes a list of findings identified by [V12](https://v12.zellic.io/), [Zellic](https://zellic.io)'s in-house AI auditing tool. 
+
+[All issues found by V12](https://github.com/code-423n4/2025-11-megapot/?tab=readme-ov-file#v12-findings) will be judged as out of scope and ineligible for awards.
+
+{Reactions}
+👍 (7) 🫡 (2) 
+
+[11/05/2025 17:08] itsmetechjay
+ℹ️ Wardens, we are aware of an issue with failing tests.  We are checking it on our end as well, but in the meantime, a warden shared this as a solution:
+
+> I deleted the test/deploys folder, and the tests ran successfully for me using the `yarn test:clean` command.
+
+{Reactions}
+💯 (12) 
+
+[11/13/2025 20:02] C4
+**🚨 AUDIT ALERT**
+
+@🐺Wardens The **Megapot** audit is now closed! Huge thanks to everyone who participated 🔍, whether you submitted a finding or not.
+
+What's next: The sponsor team and judge will review the findings over the next couple of weeks. Progress through the judging, awarding, and reporting phases can be tracked via [the audit page](https://code4rena.com/audits/2025-11-megapot).
+
+{Reactions}
+👍 (18) ✅ (7) 🚀 (4) 🤷‍♂️ (2) 
+
+[12/17/2025 22:35] itsmetechjay
+🤑 🎉  Awards for **Megapot**:
+
+$8,541.49 USDC » @montecristo
+$5,966.59 USDC » @h2134
+$4,639.57 USDC » @hgrano
+$1,422.87 USDC » @tourist_S
+$511.58 USDC » @KrisRenZo
+$415.19 USDC » @rokinot
+$413.99 USDC » @sl1
+$355.98 USDC » @harry
+$355.98 USDC » @nonono9234
+$355.98 USDC » @romesh
+$355.98 USDC » @anchabadze
+$318.66 USDC » @BengalCatBalu
+$304.11 USDC » @dan__vinci
+$285.57 USDC » @0xnightswatch
+$185.34 USDC » @0xDemon
+$177.99 USDC » @Nithinkumar
+$151.35 USDC » @0xG0P1
+$133.70 USDC » @Alex Cipher
+$116.55 USDC » @prk0
+$116.42 USDC » @lye012
+$116.42 USDC » @Mr Dafidi
+$116.42 USDC » @axelot
+$116.42 USDC » @mike
+$116.42 USDC » @techOptimizor
+$116.42 USDC » @Player
+$116.42 USDC » @frndz0ne
+$116.42 USDC » @SpicyMeatball
+$102.84 USDC » @Overseer
+$102.84 USDC » @MyFranchise
+$102.84 USDC » @0xFar5eer
+$100.36 USDC » @Rabbit
+$100.36 USDC » @cosin3
+$100.36 USDC » @undefined
+$60.49 USDC » @den26
+$58.01 USDC » @KuwaTakushi
+$58.01 USDC » @Maaly
+$58.01 USDC » @itsjust0xsp
+$58.01 USDC » @0xweb3boy
+$58.01 USDC » @Wolf_Kalp
+$58.01 USDC » @newspace
+$2.61 USDC » @i-am-zcai
+$2.61 USDC » @SavantChat
+$2.61 USDC » @ChainShield Team
+$2.61 USDC » @Ziusz
+$2.61 USDC » @legendary_dragon_11621
+$2.61 USDC » @Kirill @ Nethermind
+$2.61 USDC » @stakog
+$2.61 USDC » @AnantaDeva
+$2.48 USDC » @Pure Vessel
+$2.48 USDC » @rfa
+$2.48 USDC » @TOSHI
+$2.48 USDC » @Le Gia Bao
+$2.48 USDC » @0xMilenov
+$2.48 USDC » @pepoc3
+$2.48 USDC » @Stratax
+$0.17 USDC » @AV_
+$0.13 USDC » @AlexCzm
+$0.13 USDC » @Agontuk
+$0.13 USDC » @0xnija
+$0.13 USDC » @ScarletFir
+$0.13 USDC » @Jethro Adamu
+$0.13 USDC » @dk
+$0.13 USDC » @vesko210
+$0.13 USDC » @Vivek
+$0.13 USDC » @JeRRy
+$0.13 USDC » @Nyxaris
+$0.13 USDC » @kristiyangr
+$0.13 USDC » @y4y
+$0.13 USDC » @securehash
+$0.13 USDC » @ephraimvvs
+$0.13 USDC » @trailongoswami
+$0.13 USDC » @SarveshLimaye
+$0.13 USDC » @fresco
+$0.13 USDC » @threadmodeling
+$0.13 USDC » @Bbash
+$0.13 USDC » @Icon0x
+$0.13 USDC » @gkrastenov
+$0.13 USDC » @0xHarryBarz
+$0.13 USDC » @glorbo
+$0.13 USDC » @Codertjay
+$0.13 USDC » @Varun_05
+$0.13 USDC » @0xfirefist
+
+🏁 Findings summary
+--------------------------------------—
+3 High risk findings
+8 Med risk findings
+1154 wardens participated
+
+Top Hunters: montecristo, h2134
+Top Gatherer: montecristo
+Top QA report: Kris_RenZo
+
+Awards will be distributed on Ethereum within the next week. Congratulations all!  💸 💸 💸
+
+⚠️ Awardees, be sure to [complete your tax reporting info](https://docs.code4rena.com/awarding/incentive-model-and-awards/awarding-process#tax-information-for-code4rena-contributors-wardens-judges-etc) if you haven't already. This must be completed within 30 days (i.e. before Saturday, 17 January 2026) to receive your award distribution for this audit.
+
+{Reactions}
+andbang (10) 🫡 (9) ❤️ 
+
+[03/04/2026 15:00] C4
+ℹ️ This channel is pending archive.   As a result, any private threads will be permanently deleted 03/13/2026 13:49. Please make sure to grab anything you might need before then.
+
+
+[03/12/2026 14:15] C4
+ℹ️ Reminder: this channel will be deleted after 24 hours.
+
+
+==============================================================
+Exported 8 message(s)
+==============================================================
